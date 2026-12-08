@@ -6,6 +6,21 @@ hardware and batch configurations to find where inference is memory-bound.
 
 **Stack:** Python, llama.cpp (Metal), LangChain + Claude (tool calling), pandas, matplotlib
 
+## Highlights
+
+- **Validated against real measurements.** The model has two fitted constants, each fitted on a
+  single run. It predicts batch-1 decode speed within a median 7% (at most 24%) from 0 to 16K
+  context, and within 22% on average over 34 held-out runs. Using datasheet numbers alone gives a
+  71% average error.
+- **Explains where it misses.** As KV-cache reads grow with context, effective bandwidth falls from
+  75 GB/s to 60–63 GB/s, which points to the attention kernels. At batch 2–8, llama.cpp switches
+  to kernels that move weights at about 50 GB/s instead of 80.
+- **Answers design questions with an agent.** Claude, through LangChain tools, sweeps hardware
+  (Apple M2 to H100), batch size and context length, and reports the memory-bound regimes. One
+  analysis costs about $0.03.
+
+![Roofline](results/llama-3.2-3b-q4_k_m/figures/roofline.png)
+
 ## The idea
 
 Each decode step generates one token for each of `B` sequences. It must:
@@ -42,9 +57,11 @@ A partial run on **Llama-3.1-8B-Instruct Q4_K_M** is included as a spot check (s
 | Peak compute reached (batch 32) | 1.79 TFLOPS, 50% of the 3.6 TFLOPS FP16 datasheet figure |
 | Memory-bound to compute-bound crossover, 128-token prompt | throughput levels off between batch 16 and 32 |
 
+With only two fitted constants, the remaining error follows a pattern rather than looking like
+noise. The next section explains where it comes from.
+
 ![Decode speed vs context](results/llama-3.2-3b-q4_k_m/figures/context_sweep.png)
 ![Throughput vs batch size](results/llama-3.2-3b-q4_k_m/figures/batch_sweep.png)
-![Roofline](results/llama-3.2-3b-q4_k_m/figures/roofline.png)
 
 ### Where prediction and measurement diverge
 
@@ -117,7 +134,7 @@ one `sweep_design_space` (5 machines × 3 batch sizes) and `find_bottleneck_regi
 It also noted that the efficiency factors were measured on Apple M2. The run took 3 Claude Sonnet
 5.5 calls and cost $0.028.
 
-One result the agent surfaces: **Llama-3.1-70B on an H100 never becomes compute-bound at 2K
+One result the model surfaces (via `find_bottleneck_regimes`): **Llama-3.1-70B on an H100 never becomes compute-bound at 2K
 context or longer.** Each extra sequence adds 0.20 ms of KV-cache reads but only 0.14 ms of
 compute, so a bigger batch raises throughput without escaping the bandwidth limit.
 
@@ -155,3 +172,7 @@ echo "ANTHROPIC_API_KEY=..." > .env                 # for the agent only
   communication.
 - Benchmarks ran on a machine in normal use. Free memory and swap are logged for every run; runs
   hit by swapping were identified from those logs and rerun (`rerun` column in the CSVs).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
