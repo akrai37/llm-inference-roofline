@@ -1,0 +1,10 @@
+[context] kv=f16   depth=     0  17.267759
+[context] kv=f16   depth=   256  16.630999
+[context] kv=f16   depth=   512  15.80973
+[context] kv=f16   depth=  1024  10.87472
+[context] kv=f16   depth=  2048  9.085176
+[context] kv=f16   depth=  3072  15.208898
+[context] kv=f16   depth=  4096  oom
+[context] kv=f16   depth=  6144  oom
+[context] kv=f16   depth=  8192  oom
+[context] kv=f16   depth= 12288  oom

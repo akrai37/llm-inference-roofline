@@ -1,0 +1,46 @@
+[context] kv=f16   depth=     0  36.917274
+[context] kv=f16   depth=   512  35.713289
+[context] kv=f16   depth=  1024  34.797418
+[context] kv=f16   depth=  2048  32.431141
+[context] kv=f16   depth=  4096  26.187443
+[context] kv=f16   depth=  6144  26.349441
+[context] kv=f16   depth=  8192  25.504381
+[context] kv=f16   depth= 12288  15.719728
+[context] kv=f16   depth= 16384  skipped (needs ~4.4 GB)
+[context] kv=q8_0  depth=     0  33.78903
+[context] kv=q8_0  depth=   512  36.442459
+[context] kv=q8_0  depth=  1024  34.680212
+[context] kv=q8_0  depth=  2048  31.579281
+[context] kv=q8_0  depth=  4096  27.934299
+[context] kv=q8_0  depth=  6144  27.229632
+[context] kv=q8_0  depth=  8192  25.886317
+[context] kv=q8_0  depth= 12288  22.758569
+[context] kv=q8_0  depth= 16384  19.929378
+[batch] prompt=  128 batch=  1  39.566525
+[batch] prompt=  128 batch=  2  51.534481
+[batch] prompt=  128 batch=  4  90.083908
+[batch] prompt=  128 batch=  8  167.032059
+[batch] prompt=  128 batch= 16  199.102646
+[batch] prompt=  128 batch= 32  276.394135
+[batch] prompt=  128 batch= 64  262.524323
+[batch] prompt=  512 batch=  1  34.211685
+[batch] prompt=  512 batch=  2  19.211309
+[batch] prompt=  512 batch=  4  1.62133
+[batch] prompt=  512 batch=  8  154.791367
+[batch] prompt=  512 batch= 16  190.930359
+[batch] prompt=  512 batch= 32  skipped (needs ~4.6 GB)
+[batch] prompt=  512 batch= 64  skipped (needs ~6.7 GB)
+[batch] prompt= 1024 batch=  1  35.577122
+[batch] prompt= 1024 batch=  2  45.527023
+[batch] prompt= 1024 batch=  4  77.326042
+[batch] prompt= 1024 batch=  8  138.759857
+[batch] prompt= 1024 batch= 16  skipped (needs ~4.5 GB)
+[batch] prompt= 1024 batch= 32  skipped (needs ~6.5 GB)
+[batch] prompt= 1024 batch= 64  skipped (needs ~10.5 GB)
+[batch] prompt= 2048 batch=  1  33.544155
+[batch] prompt= 2048 batch=  2  43.711445
+[batch] prompt= 2048 batch=  4  74.307037
+[batch] prompt= 2048 batch=  8  skipped (needs ~4.5 GB)
+[batch] prompt= 2048 batch= 16  skipped (needs ~6.4 GB)
+[batch] prompt= 2048 batch= 32  skipped (needs ~10.3 GB)
+[batch] prompt= 2048 batch= 64  skipped (needs ~18.0 GB)

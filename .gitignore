@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# local model files and raw benchmark output
+*.gguf
+
+# tool caches
+.pytest_cache/
+.github/modernize/

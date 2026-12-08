@@ -1,0 +1,11 @@
+exp,kv_type,batch,depth,n_gen,mean_context,status,tok_s,note
+context,f16,1,0,64,32,ok,17.267759,
+context,f16,1,256,64,288,ok,16.630999,
+context,f16,1,512,64,544,ok,15.80973,
+context,f16,1,1024,64,1056,ok,10.87472,"swap interference (Mac in use, heavy swapping)"
+context,f16,1,2048,64,2080,ok,9.085176,"swap interference (Mac in use, heavy swapping)"
+context,f16,1,3072,64,3104,ok,15.208898,
+context,f16,1,4096,64,4128,oom,,
+context,f16,1,6144,64,6176,oom,,
+context,f16,1,8192,64,8224,oom,,
+context,f16,1,12288,64,12320,oom,,

@@ -1,0 +1,10 @@
+{
+  "model": "Llama-3.2-3B-Instruct Q4_K_M",
+  "hardware": "Apple M2 (10-core GPU, 8 GB)",
+  "engine": "llama.cpp (Metal)",
+  "bw_efficiency": 0.744,
+  "compute_efficiency": 0.473,
+  "held_out_points": 34,
+  "mean_abs_error_pct_ideal": 70.9,
+  "mean_abs_error_pct_calibrated": 22.0
+}

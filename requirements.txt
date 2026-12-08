@@ -1,0 +1,10 @@
+anthropic==2.18.0
+gguf==0.19.0
+langchain==1.5.2
+langchain-anthropic==1.9.0
+langgraph==1.2.25
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.2
+pytest==9.2.0
+python-dotenv==1.2.4

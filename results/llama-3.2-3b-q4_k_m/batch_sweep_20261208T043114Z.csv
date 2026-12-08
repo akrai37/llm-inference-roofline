@@ -1,0 +1,3 @@
+batch,depth,exp,kv_type,mean_context,mem_free_pct,n_gen,prefill_tok_s,status,swap_used_mb,t_tg_s,tok_s,wall_s
+2,512,batch,f16,544.0,62,64,420.779449,ok,4600.25,2.554578,50.106121,7.6
+4,512,batch,f16,544.0,57,64,418.864349,ok,5003.31,3.01353,84.950211,8.6
